@@ -1,34 +1,44 @@
 {
   "env": {
-    "es6": false,
     "browser": true
   },
   "globals": {
     "scliveticker": "readonly",
     "wp": "readonly"
   },
-  "extends": [
-    "plugin:@wordpress/eslint-plugin/custom",
-    "plugin:@wordpress/eslint-plugin/es5",
-    "plugin:@wordpress/eslint-plugin/i18n"
-  ],
   "rules": {
     "@wordpress/i18n-text-domain": [
       "error",
       {
-        "allowedTextDomain": [ "stklcode-liveticker" ]
+        "allowedTextDomain": ["stklcode-liveticker"]
       }
     ]
   },
   "overrides": [
     {
-      "files": [
-        "*"
-      ],
+      "files": ["*"],
       "rules": {
         "no-var": "off",
         "object-shorthand": "off"
       }
+    },
+    {
+      "files": ["scripts/block.js"],
+      "env": {
+        "es6": true
+      },
+      "extends": ["plugin:@wordpress/eslint-plugin/recommended"]
+    },
+    {
+      "files": ["scripts/liveticker.js"],
+      "env": {
+        "es6": false
+      },
+      "extends": [
+        "plugin:@wordpress/eslint-plugin/custom",
+        "plugin:@wordpress/eslint-plugin/es5",
+        "plugin:@wordpress/eslint-plugin/i18n"
+      ]
     }
   ]
 }

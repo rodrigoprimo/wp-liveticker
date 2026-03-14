@@ -27,7 +27,7 @@
 		pollInterval = scliveticker.poll_interval;
 
 		// Get ticker elements.
-		ticker = [].map.call(
+		ticker = Array.prototype.map.call(
 			document.querySelectorAll( 'div.wp-block-scliveticker-ticker.sclt-ajax' ),
 			function( elem ) {
 				var o = parseElement( elem, false, ++c );
@@ -40,7 +40,7 @@
 
 		// Get widget elements.
 		ticker.concat(
-			[].map.call(
+			Array.prototype.map.call(
 				document.querySelectorAll( 'div.wp-widget-scliveticker-ticker.sclt-ajax' ),
 				function( elem ) {
 					var o = parseElement( elem, true, ++c );
@@ -81,7 +81,7 @@
 			list = document.createElement( 'ul' );
 			elem.appendChild( list );
 		} else {
-			[].forEach.call(
+			Array.prototype.forEach.call(
 				elem.querySelectorAll( 'li.sclt-tick' ),
 				function( li ) {
 					var id = li.getAttribute( 'data-sclt-tick-id' );
@@ -231,9 +231,9 @@
 		// Remove tail, if limit is set.
 		if ( 0 < t.limit && t.limit < t.ticks.children.length ) {
 			if ( 'asc' === t.sort ) {
-				old = [].slice.call( t.ticks.children, 0, -t.limit );
+				old = Array.prototype.slice.call( t.ticks.children, 0, -t.limit );
 			} else {
-				old = [].slice.call( t.ticks.children, t.limit );
+				old = Array.prototype.slice.call( t.ticks.children, t.limit );
 			}
 			old.forEach(
 				function( l ) {
